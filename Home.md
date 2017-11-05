@@ -1,1 +1,1 @@
-[IDataStorage Interface](IDataStorage Interface)
+[[DataStorage Interface]]

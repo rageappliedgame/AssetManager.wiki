@@ -1,3 +1,0 @@
-[[IDataStorage Interface]]
-
-[[Platform Notes]]

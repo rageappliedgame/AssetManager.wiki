@@ -7,6 +7,9 @@ For both implementation has the code to take care of some headers that are defin
 Unity implementation:
 
 Xamarin implementation:
+
+Note: **This interface will be updated to add support for returning either a (binary) response stream or the body.**
+
         #region IWebServiceRequest Members
         
         #if ASYNC

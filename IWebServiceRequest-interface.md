@@ -8,9 +8,9 @@ Unity implementation:
 
 Xamarin implementation:
         #region IWebServiceRequest Members
-
+        
         #if ASYNC
-
+        
         public void WebServiceRequest(RequestSetttings requestSettings, out RequestResponse requestReponse)
         {
             // Wrap the actual method in a Task. Neccesary because we cannot:
@@ -57,7 +57,9 @@ Xamarin implementation:
         /// A RequestResponse.
         /// </returns>
         private RequestResponse WebServiceRequest(RequestSetttings requestSettings)
-#endif
+        
+        #endif
+        
         {
             RequestResponse result = new RequestResponse(requestSettings);
 
@@ -101,14 +103,19 @@ Xamarin implementation:
                     request.ServicePoint.Expect100Continue = false;
 
         #if ASYNC
+        
                     Stream stream = await request.GetRequestStreamAsync();
                     await stream.WriteAsync(data, 0, data.Length);
                     stream.Close();
+        
         #else
+        
                     Stream stream = request.GetRequestStream();
                     stream.Write(data, 0, data.Length);
                     stream.Close();
+        
         #endif
+        
                 }
                 else
                 {
@@ -121,12 +128,17 @@ Xamarin implementation:
                         request.Headers.Add(kvp.Key, kvp.Value);
                     }
                 }
-
-#if ASYNC
+        
+        #if ASYNC
+        
                 WebResponse response = await request.GetResponseAsync();
-#else
+        
+        #else
+        
                 WebResponse response = request.GetResponse();
-#endif
+        
+        #endif
+        
                 if (response.Headers.HasKeys())
                 {
                     foreach (string key in response.Headers.AllKeys)
@@ -139,11 +151,17 @@ Xamarin implementation:
 
                 using (StreamReader reader = new StreamReader(response.GetResponseStream()))
                 {
-#if ASYNC
+        
+        #if ASYNC
+        
                     result.body = await reader.ReadToEndAsync();
-#else
+        
+        #else
+        
                     result.body = reader.ReadToEnd();
-#endif
+        
+        #endif
+        
                 }
             }
             catch (Exception e)

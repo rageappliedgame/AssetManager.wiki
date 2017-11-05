@@ -2,9 +2,14 @@
 
 * [[IDataStorage interface]]
 * [[ILog interface]]
+* [[IDefaultSettings interface]]
 * [[IWebServiceRequest interface]]
 * [[IVirtualProperties interface]]
 * [[ISerialize interface]]
+
+* [[IAsset]]
+* [[IBridge]]
+* [[ISettings]]
 
 [[Platform notes]]
 

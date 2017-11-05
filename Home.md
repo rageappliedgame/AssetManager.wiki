@@ -1,7 +1,11 @@
 # Information about Integration into Games
 
-[[IDataStorage Interface]]
+* [[IDataStorage interface]]
+* [[ILog interface]]
+* [[IWebServiceRequest interface]]
+* [[IVirtualProperties interface]]
+* [[ISerialize interface]]
 
-[[Platform Notes]]
+[[Platform notes]]
 
-[[Singleton Pattern]]
+[[Singleton pattern]]

@@ -1,1 +1,7 @@
-Welcome to the AssetManager wiki!
+# Information about Integration into Games
+
+[[IDataStorage Interface]]
+
+[[Platform Notes]]
+
+[[Singleton Pattern]]

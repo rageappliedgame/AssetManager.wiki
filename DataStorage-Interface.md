@@ -1,84 +1,87 @@
 An IDataStorage interface can be implemented like:
 
-`
-/// <summary>
-/// Exists the given file.
-/// </summary>
-///
-/// <param name="fileId"> The file identifier to delete. </param>
-///
-/// <returns>
-/// true if it succeeds, false if it fails.
-/// </returns>
-public bool Exists(string fileId)
-{
-    return File.Exists(Path.Combine(StorageDir, fileId));
-}
+***
 
-/// <summary>
-/// Gets the files.
-/// </summary>
-///
-/// <returns>
-/// A List&lt;String&gt;
-/// </returns>
-public String[] Files()
-{
-    return Directory.GetFiles(StorageDir).ToList().ConvertAll(
-new Converter<String, String>(p => p.Replace(StorageDir + Path.DirectorySeparatorChar, ""))).ToArray();
+`	/// <summary>
+	/// Exists the given file.
+	/// </summary>
+	///
+	/// <param name="fileId"> The file identifier to delete. </param>
+	///
+	/// <returns>
+	/// true if it succeeds, false if it fails.
+	/// </returns>
+	public bool Exists(string fileId)
+	{
+	    return File.Exists(Path.Combine(StorageDir, fileId));
+	}
 
-    //! EnumerateFiles not supported in Unity3D.
-    //
-    //return Directory.EnumerateFiles(StorageDir).ToList().ConvertAll(
-    //    new Converter<String, String>(p => p.Replace(StorageDir +  Path.DirectorySeparatorChar, ""))).ToList();
-}
+	/// <summary>
+	/// Gets the files.
+	/// </summary>
+	///
+	/// <returns>
+	/// A List&lt;String&gt;
+	/// </returns>
+	public String[] Files()
+	{
+	    return Directory.GetFiles(StorageDir).ToList().ConvertAll(
+	new Converter<String, String>(p => p.Replace(StorageDir + Path.DirectorySeparatorChar, ""))).ToArray();
 
-/// <summary>
-/// Saves the given file.
-/// </summary>
-///
-/// <param name="fileId">   The file identifier to delete. </param>
-/// <param name="fileData"> Information describing the file. </param>
-public void Save(string fileId, string fileData)
-{
-    File.WriteAllText(Path.Combine(StorageDir, fileId), fileData);
-}
+	    //! EnumerateFiles not supported in Unity3D.
+	    //
+	    //return Directory.EnumerateFiles(StorageDir).ToList().ConvertAll(
+	    //    new Converter<String, String>(p => p.Replace(StorageDir +  Path.DirectorySeparatorChar, ""))).ToList();
+	}
 
-/// <summary>
-/// Loads the given file.
-/// </summary>
-///
-/// <param name="fileId"> The file identifier to delete. </param>
-///
-/// <returns>
-/// A String.
-/// </returns>
-public string Load(string fileId)
-{
-    return File.ReadAllText(Path.Combine(StorageDir, fileId));
-}
+	/// <summary>
+	/// Saves the given file.
+	/// </summary>
+	///
+	/// <param name="fileId">   The file identifier to delete. </param>
+	/// <param name="fileData"> Information describing the file. </param>
+	public void Save(string fileId, string fileData)
+	{
+	    File.WriteAllText(Path.Combine(StorageDir, fileId), fileData);
+	}
 
-/// <summary>
-/// Deletes the given fileId.
-/// </summary>
-///
-/// <param name="fileId"> The file identifier to delete. </param>
-///
-/// <returns>
-/// true if it succeeds, false if it fails.
-/// </returns>
-public bool Delete(string fileId)
-{
-    if (Exists(fileId))
-    {
-	File.Delete(Path.Combine(StorageDir, fileId));
+	/// <summary>
+	/// Loads the given file.
+	/// </summary>
+	///
+	/// <param name="fileId"> The file identifier to delete. </param>
+	///
+	/// <returns>
+	/// A String.
+	/// </returns>
+	public string Load(string fileId)
+	{
+	    return File.ReadAllText(Path.Combine(StorageDir, fileId));
+	}
 
-	return true;
-    }
+	/// <summary>
+	/// Deletes the given fileId.
+	/// </summary>
+	///
+	/// <param name="fileId"> The file identifier to delete. </param>
+	///
+	/// <returns>
+	/// true if it succeeds, false if it fails.
+	/// </returns>
+	public bool Delete(string fileId)
+	{
+	    if (Exists(fileId))
+	    {
+		File.Delete(Path.Combine(StorageDir, fileId));
 
-    return false;
-}
-`
+		return true;
+	    }
+
+	    return false;
+	}`
+
+***
+
 * In Files() there where some Linq related issues with respect to Unity3D. The original api returned EnumerateFiles and returned a List<String>. Both where having issues on Unity3D.
 * The code expects a field StorageDir to be defined (R/W) and the directory to be present. This could be done in the Bridge constructor.
 * The StorageDir is development and (mobile) target platform dependend.

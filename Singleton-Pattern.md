@@ -1,4 +1,4 @@
-##Singleton Pattern for C#
+# Singleton Pattern for C#
 
 The following one (Also the pattern used in the Assetmanager) is preferred as it supports a wide range of .Net versions.
 

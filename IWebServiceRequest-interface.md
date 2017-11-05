@@ -179,5 +179,6 @@ Note: **This interface will be updated to add support for returning either a (bi
 
         #endregion IWebServiceRequest Members
 
-# In order to use this implementation in portable libraries, the ASYNC symbol has to be defined. It is neccesary as the actual http request can ony be invoked from a method marked async, but the interface cannot be defined that way as it would break compatibility with .Net 3.5 as used in Unity.
+* In order to use this implementation in portable libraries, the **ASYNC** symbol has to be defined. 
+* The symbol is necessary as the actual http request can only be invoked from a method marked async, but the interface cannot be defined using async as it would break compatibility with .Net 3.5 as used in Unity.
 

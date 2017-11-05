@@ -29,10 +29,14 @@ An ILog interface can be implemented like:
         /// <param name="msg">      The message. </param>
         public void Log(Severity severity, string msg)
         {
-            //
+            if (((int)LogLevel.Info & (int)severity) == (int)severity)
+            {
+                Debug.WriteLine(String.Format("{0}: {1}", severity, msg));
+            }
         }
 
-* An empty method will suppress all debug logging.
+* Using Severity correctly in assets will allow for easy filtering.
+* The code only shows LogLevel.Info (i.e. Severity.Critical..Severity.Information) or higher logging messages and removes Severity.Verbose messages.
 
         /// <summary>
         /// Executes the log operation.
@@ -44,11 +48,7 @@ An ILog interface can be implemented like:
         /// <param name="msg">      The message. </param>
         public void Log(Severity severity, string msg)
         {
-            if (((int)LogLevel.Info & (int)severity) == (int)severity)
-            {
-                Debug.WriteLine(String.Format("{0}: {1}", severity, msg));
-            }
+            //
         }
 
-* Using Severity correctly in assets will allow for easy filtering.
-* The code only shows LogLevel.Info (i.e. Severity.Critical..Severity.Information) or higher logging messages and removes Severity.Verbose messages.
+* An empty method will suppress all debug logging.

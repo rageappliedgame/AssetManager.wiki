@@ -14,24 +14,24 @@ As the assets and bridge are most likely created in a game script class that is 
                 get;
                 set;
             }
-
+        
             /// <summary>
             /// The storage dir for IDataStorage use. The folder will be located in the Unity Assets Folder.
             /// </summary>
             private static String StorageDir;
-
+        
             public Bridge() : base()
             {
                 // Debug.Log("Bridge Constructor");
             }
-
+        
             public Bridge(MonoBehaviour behaviour) : this()
             {
                 // Debug.Log("Bridge Constructor (behaviour)");
                 this.behaviour = behaviour;
-
+        
                 StorageDir = Path.Combine(Application.persistentDataPath, "DataStorage");
             }
-
+        
             // More code
         }

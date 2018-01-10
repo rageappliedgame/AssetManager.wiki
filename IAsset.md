@@ -1,0 +1,1 @@
+This interface is empty and only used to enforce type safety.

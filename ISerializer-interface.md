@@ -7,8 +7,8 @@ The ISerializer interface as used by the [ClientSideGameStorageAsset](https://gi
 
 ## Unity version using JsonUtility
 
-* **Note: JsonUtility only supports fields (no properties), is fast but limited**.
-* **Note: This interface wil be changed a bit (removal of the <T> generic paramater of Deserialize as it might result in compilation issues caused by code stripping during the IL2CPP phase of compilation for iOS.**
+* **Note:** JsonUtility only supports fields (no properties), is fast but limited.
+* **Note:** This interface wil be changed a bit (removal of the <T> generic paramater of Deserialize as it might result in compilation issues caused by code stripping during the IL2CPP phase of compilation for iOS.
 
         #region ISerializer Members
 

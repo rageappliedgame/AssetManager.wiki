@@ -82,8 +82,8 @@ implemented in C# like:
 	}
 
 * In Files() there where some Linq related issues with respect to Unity3D. The original api returned EnumerateFiles and returned a List<String>. Both where having issues on Unity3D.
-* The code expects a field StorageDir to be defined (R/W) and the directory to be present. This could be done in the Bridge constructor. 
-* The StorageDir is development and (mobile) target platform dependend.
+* The code expects a field **StorageDir** to be defined (R/W) and the directory to be present. This could be done in the Bridge constructor. 
+* The StorageDir is development and (mobile) target platform dependent.
 * An in memory storage could simply be mapped on a Dictionary<String,String> where keys are the fileId's and values the files content.
 * Files should either be text or be (base64) encoded as text.
 * This interface should be used for all local storage of data.

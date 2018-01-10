@@ -1,7 +1,9 @@
 # ISerializer interface
 
-For Unity ISerialize can use the build-in JsonUtility.
-For Xamarin Newtonsoft.net is more appropriate as it's often already a dependency of some package being used.
+The ISerializer interface as used by the [ClientSideGameStorageAsset](https://github.com/rageappliedgame/ClientSideGameStorageAsset) to (de)serialize data. The [ClientSideGameStorageAsset](https://github.com/rageappliedgame/ClientSideGameStorageAsset) has internal support for xml serialization, so the interface is mostly used to get access to a Json Serializer of choice.
+
+* For Unity ISerialize can use the build-in [JsonUtility](https://docs.unity3d.com/ScriptReference/JsonUtility.html) class.
+* For Xamarin [Newtonsoft.net](https://www.newtonsoft.com/json) is more appropriate as it's often already a dependency of some package being used.
 
 ## Unity version using JsonUtility
 
@@ -41,7 +43,7 @@ For Xamarin Newtonsoft.net is more appropriate as it's often already a dependenc
 
 ## Xamarin version using Newtonsoft.net.
 
-* Xml is handled in the ClientSideGameStorageAsset using the .Net 3.5 XmlSerialzer class, but can be handled in the bridge as well if neccesary.
+* Xml is handled in the [ClientSideGameStorageAsset](https://github.com/rageappliedgame/ClientSideGameStorageAsset) using the .Net 3.5 [XmlSerializer](https://msdn.microsoft.com/en-us/library/system.xml.serialization.xmlserializer(v=vs.110).aspx) class, but can be handled in the bridge as well if neccesary.
 * Binary serialization is not supported due to portability issues (portable assemblies).
 * When using .Net the creation of an XmlSerializer for a particular class has a one-time overhead that can be time-wise quite large. Mono does not seem to have this issue.
 

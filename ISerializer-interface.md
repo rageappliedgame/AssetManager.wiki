@@ -45,7 +45,7 @@ The ISerializer interface as used by the [ClientSideGameStorageAsset](https://gi
 
 * Xml is handled in the [ClientSideGameStorageAsset](https://github.com/rageappliedgame/ClientSideGameStorageAsset) using the .Net 3.5 [XmlSerializer](https://msdn.microsoft.com/en-us/library/system.xml.serialization.xmlserializer(v=vs.110).aspx) class, but can be handled in the bridge as well if neccesary.
 * Binary serialization is not supported due to portability issues (portable assemblies).
-* When using .Net the creation of an XmlSerializer for a particular class has a one-time overhead that can be time-wise quite large. Mono does not seem to have this issue.
+* When using .Net the creation of an [XmlSerializer](https://msdn.microsoft.com/en-us/library/system.xml.serialization.xmlserializer(v=vs.110).aspx) for a particular class has a one-time overhead that can be time-wise quite large. Mono does not seem to have this issue.
 
         #region ISerializer Members
 

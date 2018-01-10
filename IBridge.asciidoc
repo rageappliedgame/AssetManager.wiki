@@ -8,30 +8,33 @@ If the bridge where derived from MonoBehaviour, its Start() method would run on 
 
 As the assets and bridge are most likely created in a game script class that is derived from MonoBehaviour, passing that class as parameter to the Bridge constructor is a better solution.
 
-        public class Bridge : IBridge, IWebServiceRequest, ILog
-        {
-            private MonoBehaviour behaviour {
-                get;
-                set;
-            }
+	/// <summary>
+	/// A bridge.
+	/// </summary>
+	public class Bridge : IBridge, IWebServiceRequest, ILog
+	{
+		private MonoBehaviour behaviour {
+			get;
+			set;
+		}
         
-            /// <summary>
-            /// The storage dir for IDataStorage use. The folder will be located in the Unity Assets Folder.
-            /// </summary>
-            private static String StorageDir;
+		/// <summary>
+		/// The storage dir for IDataStorage use. The folder will be located in the Unity Assets Folder.
+		/// </summary>
+		private static String StorageDir;
         
-            public Bridge() : base()
-            {
-                // Debug.Log("Bridge Constructor");
-            }
+		public Bridge() : base()
+		{
+			// Debug.Log("Bridge Constructor");
+		}
+        	
+		public Bridge(MonoBehaviour behaviour) : this()
+		{
+			// Debug.Log("Bridge Constructor (behaviour)");
+			this.behaviour = behaviour;
+			
+			StorageDir = Path.Combine(Application.persistentDataPath, "DataStorage");
+		}
         
-            public Bridge(MonoBehaviour behaviour) : this()
-            {
-                // Debug.Log("Bridge Constructor (behaviour)");
-                this.behaviour = behaviour;
-        
-                StorageDir = Path.Combine(Application.persistentDataPath, "DataStorage");
-            }
-        
-            // More code
-        }
+		// More code
+	}

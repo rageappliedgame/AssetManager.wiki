@@ -15,4 +15,4 @@
 
 [[Singleton pattern]]
 
-[[TODO]]
+[[TODO's]]

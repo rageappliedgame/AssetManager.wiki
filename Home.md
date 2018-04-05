@@ -7,7 +7,7 @@
 * [[IVirtualProperties interface]]
 * [[ISerialize interface]]
 
-* [[IAsset]]
+* [[IAsset interface]]
 * [[IBridge]]
 * [[ISettings]]
 

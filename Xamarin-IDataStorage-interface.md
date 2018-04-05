@@ -344,39 +344,4 @@
                 sw.Write(fileData);
             }
         }
-
-        /// <summary>
-        /// Archives the given file.
-        /// </summary>
-        ///
-        /// <param name="fileId"> Identifier for the file. </param>
-        ///
-        /// <returns>
-        /// true if it succeeds, false if it fails.
-        /// </returns>
-        public bool Archive(string fileId)
-        {
-            String stampName = String.Format("{0}-{1}{2}",
-                Path.GetFileNameWithoutExtension(fileId),
-               DateTime.Now.ToString("yyyy-MM-dd [HH mm ss fff]"),
-                Path.GetExtension(fileId));
-
-            string origin = CreatePathToFile(fileId);
-            string dest = CreatePathToArchive(stampName);
-
-            if (File.Exists(origin))
-            {
-                if (File.Exists(dest))
-                {
-                    File.Delete(dest);
-                }
-
-
-                File.Move(origin, CreatePathToArchive(stampName));
-
-                return true;
-            }
-
-            return false;
-        }
     }

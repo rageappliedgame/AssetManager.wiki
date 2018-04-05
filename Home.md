@@ -8,7 +8,7 @@
 * [[ISerialize interface]]
 
 * [[IAsset interface]]
-* [[IBridge]]
+* [[IBridge interface]]
 * [[ISettings]]
 
 [[Platform notes]]

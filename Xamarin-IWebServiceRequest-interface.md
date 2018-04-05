@@ -220,6 +220,8 @@ This interface basically is supplied with all parts/data necessary to make a res
 
 * Note: The Unity version requires the bridge to have a property and constructor like: 
 
+        #region
+
         private MonoBehaviour behaviour {
         	get;
         	set;
@@ -228,9 +230,11 @@ This interface basically is supplied with all parts/data necessary to make a res
 	{
 		this.behaviour = behaviour;
 
-		// If we do not derive from MonoBehaviour Start is never called.
+		/* If we do not derive from MonoBehaviour Start is never called. */
 		Start();
 	}
+
+        #endregion
 
 ** **  
 

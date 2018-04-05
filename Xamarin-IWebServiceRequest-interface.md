@@ -224,7 +224,6 @@ This interface basically is supplied with all parts/data necessary to make a res
         	get;
         	set;
         }
-
 	public Bridge(MonoBehaviour behaviour) : this()
 	{
 		this.behaviour = behaviour;

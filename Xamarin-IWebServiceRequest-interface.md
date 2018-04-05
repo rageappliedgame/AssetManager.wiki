@@ -7,7 +7,7 @@ This interface basically is supplied with all parts/data necessary to make a res
 
         #region IWebServiceRequest Members
 
-#if ASYNC
+        #if ASYNC
         public void WebServiceRequest(RequestSetttings requestSettings, out RequestResponse requestReponse)
         {
             // Wrap the actual method in a Task. Neccesary because we cannot:
@@ -32,7 +32,7 @@ This interface basically is supplied with all parts/data necessary to make a res
         /// A RequestResponse.
         /// </returns>
         private async Task<RequestResponse> WebServiceRequestAsync(RequestSetttings requestSettings)
-#else
+        #else
         /// <summary>
         /// Web service request.
         /// </summary>
@@ -54,7 +54,7 @@ This interface basically is supplied with all parts/data necessary to make a res
         /// A RequestResponse.
         /// </returns>
         private RequestResponse WebServiceRequest(RequestSetttings requestSettings)
-#endif
+        #endif
         {
             RequestResponse result = new RequestResponse(requestSettings);
 
@@ -97,15 +97,15 @@ This interface basically is supplied with all parts/data necessary to make a res
                     // A2 currently does not support this 100-Continue response for POST requets.
                     request.ServicePoint.Expect100Continue = false;
 
-#if ASYNC
+        #if ASYNC
                     Stream stream = await request.GetRequestStreamAsync();
                     await stream.WriteAsync(data, 0, data.Length);
                     stream.Close();
-#else
+        #else
                     Stream stream = request.GetRequestStream();
                     stream.Write(data, 0, data.Length);
                     stream.Close();
-#endif
+        #endif
                 }
                 else
                 {
@@ -119,11 +119,11 @@ This interface basically is supplied with all parts/data necessary to make a res
                     }
                 }
 
-#if ASYNC
+        #if ASYNC
                 WebResponse response = await request.GetResponseAsync();
-#else
+        #else
                 WebResponse response = request.GetResponse();
-#endif
+        #endif
                 if (response.Headers.HasKeys())
                 {
                     foreach (string key in response.Headers.AllKeys)
@@ -136,7 +136,7 @@ This interface basically is supplied with all parts/data necessary to make a res
 
                 using (StreamReader reader = new StreamReader(response.GetResponseStream()))
                 {
-#if ASYNC
+        #if ASYNC
                     if (result.hasBinaryResponse)
                     {
                         result.binaryResponse = await StreamToByteArrayAsync(reader.BaseStream);
@@ -145,7 +145,7 @@ This interface basically is supplied with all parts/data necessary to make a res
                     {
                         result.body = await reader.ReadToEndAsync();
                     }
-#else
+        #else
                     if (result.hasBinaryResponse)
                     {
                         result.binaryResponse = StreamToByteArray(reader.BaseStream);
@@ -154,7 +154,7 @@ This interface basically is supplied with all parts/data necessary to make a res
                     {
                         result.body = reader.ReadToEnd();
                     }
-#endif
+        #endif
                 }
             }
             catch (Exception e)
@@ -167,7 +167,7 @@ This interface basically is supplied with all parts/data necessary to make a res
             return result;
         }
 
-#if ASYNC
+        #if ASYNC
         /// <summary>
         /// Stream to byte array asynchronous.
         /// </summary>
@@ -186,7 +186,7 @@ This interface basically is supplied with all parts/data necessary to make a res
                 return memStream.ToArray();
             }
         }
-#else
+        #else
         /// <summary>
         /// Stream to byte array.
         /// </summary>
@@ -212,7 +212,7 @@ This interface basically is supplied with all parts/data necessary to make a res
                 return memoryStream.ToArray();
             }
         }
-#endif
+        #endif
 
         #endregion IWebServiceRequest Members
 

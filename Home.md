@@ -9,7 +9,7 @@
 
 * [[IAsset interface]]
 * [[IBridge interface]]
-* [[ISettings]]
+* [[ISettings interface]]
 
 [[Platform notes]]
 

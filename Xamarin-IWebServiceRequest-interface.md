@@ -226,8 +226,8 @@ This interface basically is supplied with all parts/data necessary to make a res
         	get;
         	set;
         }
-	public Bridge(MonoBehaviour behaviour) : this()
-	{
+	public Bridge(MonoBehaviour behaviour) : 
+		this() {
 		this.behaviour = behaviour;
 		// If we do not derive from MonoBehaviour Start is never called.
 		Start();

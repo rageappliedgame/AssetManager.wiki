@@ -2,6 +2,7 @@ This interface basically is supplied with all parts/data necessary to make a res
 
 * Note: It has a ASYNC symbol that if defined will enable async/await code necessary for portable assemblies.
 * Note: the latest RequestSetttings contains a hasBinaryResponse property to switch between the text of the body being returned or the raw binary body content as a stream.
+* Note: Some headers are mapped on properties and are therefor not allowed in the headers collection.
 
 # Portable/.Net version:
 

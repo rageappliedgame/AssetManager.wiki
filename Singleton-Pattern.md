@@ -25,3 +25,20 @@ The following one (Also the pattern used in the Assetmanager) is preferred as it
 	 return _instance;
 	    }
 	}      
+
+# Singleton Pattern for Java
+
+In Java the preferred (and simplest) way to create a singleton is to change the **class** keyword into **enum**, which forces the compiler to enforce the single instance correctly. 
+
+(see [https://dzone.com/articles/java-singletons-using-enum](https://dzone.com/articles/java-singletons-using-enum)):
+
+
+	public enum YourClass {
+
+	INSTANCE;
+
+	public static YourClass getInstance() {
+		return YourClass.INSTANCE;
+	}
+
+	}

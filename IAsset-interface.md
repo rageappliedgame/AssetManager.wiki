@@ -1,1 +1,1 @@
-This interface is empty and only used to enforce type safety.
+This interface is only used to enforce type safety. It is implemented by the BaseAsset class.

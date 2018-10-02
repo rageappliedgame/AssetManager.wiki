@@ -1,1 +1,1 @@
-TODO
+The IVirtualProperties interface as used by the ClientSideGameStorageAsset to retrieve values for properties defined as game based.TODO

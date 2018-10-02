@@ -6,6 +6,8 @@
 * [[IWebServiceRequest interface]]
 * [[IVirtualProperties interface]]
 * [[ISerialize interface]]
+* [[IDataArchive]]
+* [[IAppend interface]]
 
 * [[IAsset interface]]
 * [[IBridge interface]]

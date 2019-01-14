@@ -42,3 +42,55 @@ In Java the preferred (and simplest) way to create a singleton is to change the 
 	}
 
 	}
+
+# Singleton Pattern for C++
+
+Below is the best implementation (when USE_CALL_ONCE is defined a slightly older method using std::once_flag is used).
+Sources:
+
+* [Implementing a Thread-Safe Singleton with C++11 Using Magic Statics](http://www.nuonsoft.com/blog/2017/08/10/implementing-a-thread-safe-singleton-with-c11-using-magic-statics/)
+* [Implementing a Thread-safe Singleton with C++11](http://www.nuonsoft.com/blog/2012/10/21/implementing-a-thread-safe-singleton-with-c11/)
+
+
+	#ifdef USE_CALL_ONCE
+	#include <mutex>
+	#endif
+	
+	using namespace std;
+	using namespace rage;
+
+	#ifdef USE_CALL_ONCE
+
+	/// <summary>
+	/// The asset manager m instance.
+	/// </summary>
+	std::unique_ptr<AssetManager> AssetManager::m_instance;
+	
+	/// <summary>
+	/// The asset manager m once flag.
+	/// </summary>
+	std::once_flag AssetManager::m_onceFlag;
+	#endif
+	
+	/// <summary>
+	/// Gets the instance.
+	/// </summary>
+	///
+	/// <returns>
+	/// The instance.
+	/// </returns>
+	AssetManager& AssetManager::getInstance()
+	{
+	#ifdef USE_CALL_ONCE
+		std::call_once(m_onceFlag,
+			[] {
+			m_instance.reset(new AssetManager);
+		});
+		return *m_instance.get();
+	#else
+		static AssetManager instance;
+		return instance;
+	#endif
+	}
+
+

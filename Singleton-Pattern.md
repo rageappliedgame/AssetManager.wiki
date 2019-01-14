@@ -49,6 +49,7 @@ Below is the best implementation (when USE_CALL_ONCE is defined a slightly older
 Sources:
 
 [Implementing a Thread-Safe Singleton with C++11 Using Magic Statics](http://www.nuonsoft.com/blog/2017/08/10/implementing-a-thread-safe-singleton-with-c11-using-magic-statics/)
+
 [Implementing a Thread-safe Singleton with C++11](http://www.nuonsoft.com/blog/2012/10/21/implementing-a-thread-safe-singleton-with-c11/)
 
 	//

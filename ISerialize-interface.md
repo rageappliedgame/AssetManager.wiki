@@ -1,4 +1,4 @@
-The ISerialize interface as used by the ClientSideGameStorageAsset to (de)serialize values. It allows support for both XML and JSON serializer. 
+The ISerialize interface as used by the [ClientSideGameStorageAsset](https://github.com/rageappliedgame/ClientSideGameStorageAsset)to (de)serialize values. It allows support for both XML and JSON serializer. 
 
 Below is an implementation for Json.NET from [NewtonSoft](https://www.newtonsoft.com/json). This implementation should work wherever Json.NET is supported and will support fields and properties.
 

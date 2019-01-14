@@ -2,7 +2,7 @@ The ISerialize interface as used by the ClientSideGameStorageAsset to (de)serial
 
 Below is an implementation for Json.NET from [NewtonSoft](https://www.newtonsoft.com/json). This implementation should work wherever Json.NET is supported and will support fields and properties.
 
-On Unity3D the JsonUtility in UnityEngine.JSONSerializeModule[UnityEngine.JSONSerializeModule](https://docs.unity3d.com/ScriptReference/UnityEngine.JSONSerializeModule.html) is also an option but although it's fast and does not require an external library, it only supports fields (so no properties or classes will be serialized).
+On Unity3D the JsonUtility in [UnityEngine.JSONSerializeModule](https://docs.unity3d.com/ScriptReference/UnityEngine.JSONSerializeModule.html) is also an option but although it's fast and does not require an external library, it only supports fields (so no properties or classes will be serialized).
 
 Note: _The older version of this interface used a generic in the Deserialize method (Deserialize<T>) instead of a Type parameter. This however led to issues with the il2cpp optimizer that stripped to much code._
 

@@ -88,7 +88,7 @@ Unity implementation:
 
 Xamarin implementation:
 
-Note: **This interface will be updated to add support for returning either a (binary) response stream or the body.**
+Note: **This interface is updated to support returning either a (binary) response stream or the body.**
 
         #region IWebServiceRequest Members
         
@@ -237,11 +237,25 @@ Note: **This interface will be updated to add support for returning either a (bi
         
         #if ASYNC
         
-                    result.body = await reader.ReadToEndAsync();
+                    if (result.hasBinaryResponse)
+                    {
+                        result.binaryResponse = await StreamToByteArrayAsync(reader.BaseStream);
+                    }
+                    else
+                    {
+                        result.body = await reader.ReadToEndAsync();
+                    }
         
         #else
         
-                    result.body = reader.ReadToEnd();
+                    if (result.hasBinaryResponse)
+                    {
+                        result.binaryResponse = StreamToByteArray(reader.BaseStream);
+                    }
+                    else
+                    {
+                        result.body = reader.ReadToEnd();
+                    }
         
         #endif
         

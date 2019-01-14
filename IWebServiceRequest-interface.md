@@ -271,6 +271,53 @@ Note: **This interface is updated to support returning either a (binary) respons
             return result;
         }
 
+        #if ASYNC
+        /// <summary>
+        /// Stream to byte array asynchronous.
+        /// </summary>
+        ///
+        /// <param name="inputStream">  Stream to read data from. </param>
+        ///
+        /// <returns>
+        /// A byte[].
+        /// </returns>
+        private async Task<byte[]> StreamToByteArrayAsync(Stream inputStream)
+        {
+            using (MemoryStream memStream = new MemoryStream())
+            {
+                await inputStream.CopyToAsync(memStream);
+
+                return memStream.ToArray();
+            }
+        }
+        #else 
+        /// <summary>
+        /// Stream to byte array.
+        /// </summary>
+        ///
+        /// <param name="inputStream">  Stream to read data from. </param>
+        ///
+        /// <returns>
+        /// A byte[].
+        /// </returns>
+        private byte[] StreamToByteArray(Stream inputStream)
+        {
+            byte[] bytes = new byte[4069];
+
+            using (MemoryStream memoryStream = new MemoryStream())
+            {
+                int count;
+
+                while ((count = inputStream.Read(bytes, 0, bytes.Length)) > 0)
+                {
+                    memoryStream.Write(bytes, 0, count);
+                }
+
+                return memoryStream.ToArray();
+            }
+        }
+        #endif
+
         #endregion IWebServiceRequest Members
 
 * In order to use this implementation in portable libraries, the **ASYNC** symbol has to be defined. 

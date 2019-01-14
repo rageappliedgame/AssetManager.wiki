@@ -4,7 +4,7 @@ The IVirtualProperties interface as used by the [ClientSideGameStorageAsset](htt
 
 The example returns the current date and time for properties with a name 'GameTime' for all models in the [ClientSideGameStorageAsset](https://github.com/rageappliedgame/ClientSideGameStorageAsset) (as the model parameter is ignored).
 
-Note: These type of game based properties are read-only per definition (and should be treated as such by asset developers) in the [ClientSideGameStorageAsset](https://github.com/rageappliedgame/ClientSideGameStorageAsset.
+Note: These type of game based properties are read-only per definition (and should be treated as such by asset developers) in the [ClientSideGameStorageAsset](https://github.com/rageappliedgame/ClientSideGameStorageAsset).
 
         #region IVirtualProperties Members
 

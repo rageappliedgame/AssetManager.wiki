@@ -6,6 +6,86 @@ For both implementation has the code to take care of some headers that are defin
 
 Unity implementation:
 
+        #region IWebServiceRequest implementation
+
+        // http://docs.unity3d.com/ScriptReference/Experimental.Networking.UnityWebRequest.html
+        //
+        // Note: We use a synchronous way to invoke a 'Coroutine'. 
+        //
+        // The idea is that the Asset Method is invoked using a Coroutine and not these methodes 
+        // themselves that are invoked by the asset. The reason is that inside the asset we need 
+        // the answers of this method (like the Auth Token, or be sure the GameStorage structure has 
+        // been restored before restoring data etc).
+        //
+        // Unity3D differ a lot from Xamarin in this (async) matter.
+        //
+        // The WWW class is not used as UCM used PUT and DElETE als http methods (WWW only supports GET and POST).
+        //
+        public void WebServiceRequest(RequestSetttings requestSettings, out RequestResponse requestResponse)
+        {
+            requestResponse = new RequestResponse(requestSettings);
+
+            //Coroutine cr = behaviour.StartCoroutine(
+            InternalWebServiceRequest(requestSettings, requestResponse);
+
+            Debug.Log(String.Format("{0} - {1}", requestResponse.responseCode, requestResponse.uri));
+        }
+
+        // http://answers.unity3d.com/questions/1028197/best-practise-to-switch-between-coroutine-and-sync.html
+        // http://twistedoakstudios.com/blog/Post83_coroutines-more-than-you-want-to-know
+        //
+        // 'Fake' Coroutine.
+        private Coroutine InternalWebServiceRequest(RequestSetttings requestSettings, RequestResponse requestResponse)
+        {
+            UnityWebRequest request = new UnityWebRequest();
+
+            Debug.Log(requestSettings.uri);
+
+            request.method = requestSettings.method;
+            request.url = requestSettings.uri.ToString();
+
+            foreach (KeyValuePair<String, String> kvp in requestSettings.requestHeaders)
+            {
+                request.SetRequestHeader(kvp.Key, kvp.Value);
+            }
+
+            if (!String.IsNullOrEmpty(requestSettings.body))
+            {
+                byte[] data = Encoding.UTF8.GetBytes(requestSettings.body);
+                UploadHandlerRaw upHandler = new UploadHandlerRaw(data);
+                upHandler.contentType = requestSettings.requestHeaders["Content-Type"];
+                request.uploadHandler = upHandler;
+            }
+
+            DownloadHandler dnHandler = new DownloadHandlerBuffer();
+            request.downloadHandler = dnHandler;
+            request.Send();
+
+            while (!request.isDone)
+            {
+                // Nothing
+            }
+
+            if (request.isNetworkError)
+            {
+                Debug.Log(request.error);
+                requestResponse.responsMessage = request.error;
+            }
+            else
+            {
+                requestResponse.responseCode = (int)request.responseCode;
+                requestResponse.responseHeaders = request.GetResponseHeaders();
+                requestResponse.body = request.downloadHandler.text;
+
+                // Unity does not have a responseMessage available.
+                requestResponse.responsMessage = String.Empty;
+            }
+
+            return null;
+        }
+
+        #endregion
+
 Xamarin implementation:
 
 Note: **This interface will be updated to add support for returning either a (binary) response stream or the body.**
